@@ -2,7 +2,7 @@
 
 A REST API backend for an exercise tracking application used by athletes, coaches, and admins — managing exercises, exercise plans, goals, and workout results. Built with Node.js, Express, and Sequelize, connected to a MySQL/MariaDB database (deployed on Amazon RDS).
 
-> **Note:** This is the backend half of a two-repo project. The companion frontend repo (Vue) lives here: **[exercise-tracker-frontend](LINK_TO_YOUR_FRONTEND_REPO)** — the two work together as a single application.
+> **Note:** This is the backend half of a two-repo project. The companion frontend repo (Vue) lives here: **[exercise-tracker-frontend](https://github.com/chloewalkerrr/exercise-tracker-frontend.git)** — the two work together as a single application.
 
 This was a **group project** built by a team of four as part of CMSC 4123 (Software Engineering IV), following Agile/Scrum methodology across three two-week sprints. We worked in feature branches off a shared `dev` branch, used pull requests to review each other's work, and set up GitHub Actions to auto-deploy to AWS on merge. The backend also includes automated tests (Jest) run via GitHub Actions.
 
