@@ -1,70 +1,31 @@
-# Tutorial Backend with Node
+# Exercise Tracker — Backend
 
-This application allows users to create and maintain a list of tutorials that can have multiple lessons within. Please visit https://github.com/OC-ComputerScience/tutorial-frontend-vue2 for the Vue 2 frontend repository or https://github.com/OC-ComputerScience/tutorial-frontend-vue3 for the Vue 3 frontend repository.
- 
-#### Please note:
-- You will need to create a database and be able to run it locally.
-- This project utilizes **Google Authentication** to allow users to log in.
-- You will need to provide a **Client ID from Google** for this project to run locally.
+A REST API backend for an exercise tracking application used by athletes, coaches, and admins — managing exercises, exercise plans, goals, and workout results. Built with Node.js, Express, and Sequelize, connected to a MySQL/MariaDB database (deployed on Amazon RDS).
 
-## Project Setup
-1. Clone the project into your **XAMPP/xamppfiles/htdocs** directory.
-```
-git clone https://github.com/OC-ComputerScience/tutorial-backend.git
-```
+> **Note:** This is the backend half of a two-repo project. The companion frontend repo (Vue) lives here: **[exercise-tracker-frontend](LINK_TO_YOUR_FRONTEND_REPO)** — the two work together as a single application.
 
-2. Install the project.
-```
-npm install
-```
+This was a **group project** built by a team of four as part of CMSC 4123 (Software Engineering IV), following Agile/Scrum methodology across three two-week sprints. We worked in feature branches off a shared `dev` branch, used pull requests to review each other's work, and set up GitHub Actions to auto-deploy to AWS on merge. The backend also includes automated tests (Jest) run via GitHub Actions.
 
-3. Configure **Apache** to point to **Node** for API requests.
-    - We recommend using XAMPP to serve this project.
-    - In XAMPP, find the **Edit/Configure** button for **Apache**.
-    - Edit the **conf** file, labeled **httpd.conf**. 
-    - It may warn you when opening it but open it anyway.
-    - Add the following line as the **last line**:
-    
-    ```
-    ProxyPass /tutorial http://localhost:3100/tutorial 
-    ```
+## Tech stack
 
-    - Find the following line and remove the **#** at the front of the line.
-    
-    ```
-    LoadModule proxy_http_module modules/mod_proxy_http.so
-    LoadModule proxy_http2_module modules/mod_proxy_http2.so
-    ```
-    
-    - Save the file.
-    - **Restart Apache** and exit XAMPP.
+- Node.js / Express
+- Sequelize ORM
+- MySQL / MariaDB (Amazon RDS)
+- JWT-based authentication and role-based authorization (admin / coach / athlete)
+- Jest (automated testing)
+- Git & GitHub (feature branches, pull requests, code review)
+- GitHub Actions (CI/CD deploy pipeline to AWS)
 
-4. Make a local **tutorial** database.
-    - Create a schema/database.
-    - The sequelize in this project will make all the tables for you.
+## What it does
 
-5. Make sure you have a project registered with the **Google Developer console**.
-    - https://console.developers.google.com/
-    - Enable **Google+ API** and **Google Analytics API**.
-    - Enable an **OAuth consent screen**.
-    - Create an **OAuth client ID**.
-    - Save your **Client ID** and **Client Secret** in a safe place.
+Provides the API for the Exercise Tracker system — authentication, user management, exercises, exercise plans, goals, and recorded workout results — with role-based access for admins, coaches, and athletes.
 
-6. Add a local **.env** file and make sure the **client ID** and **client secret** are the values you got from Google. Also make sure that the **database** variables are correct.
-    - CLIENT_ID = '**your-google-client-id**'
-    - CLIENT_SECRET = '**your-google-client-secret**'
-    - DB_HOST = 'localhost'
-    - DB_PW = '**your-local-database-password**'
-    - DB_USER = '**your-local-database-username**' (usually "root")
-    - DB_NAME = '**your-local-database-name**'
+## My role
 
-7. Compile and run the project locally.
-```
-npm run start
-```
+I was one of four contributors on this team. I built the **results tracking feature end-to-end** on the backend — the result model, controller, and routes used to record and retrieve athlete exercise results, including enhanced queries that join result data with exercise details. Full commit history is preserved in this repo.
 
-8. Test your project.
-    - Note that to test your backend, you don't need anything to be running.
-```
-npm run test
-```
+---
+
+**Note:** This repository was copied from the [original team project](https://github.com/Heibetz/project3-backend) to showcase in my personal portfolio. The code is our team's original work from the course.
+
+**AI disclosure:** This README's wording was drafted with AI assistance and reviewed by me.
